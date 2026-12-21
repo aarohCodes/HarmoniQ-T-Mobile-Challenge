@@ -8,7 +8,13 @@ cd server
 pip install -r requirements.txt
 ```
 
-2. Run the server:
+2. Set your Gemini API key (keep it out of the code and out of git):
+```bash
+export GEMINI_API_KEY="your-key"        # macOS/Linux
+$env:GEMINI_API_KEY="your-key"          # Windows PowerShell
+```
+
+3. Run the server:
 ```bash
 python main.py
 ```

@@ -2,17 +2,20 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import requests
 import json
+import os
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend requests
 
-# Configure Gemini API
-GEMINI_API_KEY = "AIzaSyA7p4s9TncVOTrjkshNfeI4R6wnBD6SEtU"
-GEMINI_API_URL = f"https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key={GEMINI_API_KEY}"
+# Configure Gemini API. The key comes from the environment, never from source.
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent"
 
 # Helper function to call Gemini API
 def call_gemini(prompt):
     """Call Gemini API using REST"""
+    if not GEMINI_API_KEY:
+        return "Error: GEMINI_API_KEY is not set on the server."
     try:
         payload = {
             "contents": [{
@@ -22,7 +25,10 @@ def call_gemini(prompt):
             }]
         }
         
-        response = requests.post(GEMINI_API_URL, json=payload, headers={"Content-Type": "application/json"})
+        response = requests.post(GEMINI_API_URL, json=payload, headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY,
+        })
         response.raise_for_status()
         
         data = response.json()
@@ -37,7 +43,7 @@ def call_gemini(prompt):
         return "I couldn't generate a response."
     except Exception as e:
         print(f"Gemini API Error: {str(e)}")
-        return f"Error: {str(e)}"
+        return "Error: the AI service is unavailable right now."
 
 # Prompt Engineering: System context for the AI
 SYSTEM_CONTEXT = """
