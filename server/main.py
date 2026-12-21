@@ -9,7 +9,7 @@ CORS(app)  # Enable CORS for frontend requests
 
 # Configure Gemini API. The key comes from the environment, never from source.
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent"
+GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent"
 
 # Helper function to call Gemini API
 def call_gemini(prompt):
